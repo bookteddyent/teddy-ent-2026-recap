@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110e">
+  <meta name="description" content="TEDDY ENT looks back at the events, people, and moments that made 2026 a movie.">
+  <title>2026 Was a Movie — Teddy Ent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #10110e;
+      --paper: #f2f0e8;
+      --lime: #b7ff00;
+      --muted: #a4a69a;
+      --display: "Anton", Impact, sans-serif;
+      --body: "Inter", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--body);
+    }
+    button { font: inherit; }
+    .grain {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: fixed; z-index: 8; top: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 5vw; font-size: .72rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      display: grid; width: 28px; height: 28px; place-items: center;
+      border: 1px solid var(--lime); border-radius: 50%; color: var(--lime);
+    }
+    .top-count { color: var(--lime); }
+    .progress-track {
+      position: fixed; z-index: 8; top: 59px; left: 5vw; right: 5vw;
+      height: 3px; background: rgba(242,240,232,.2);
+    }
+    .progress-bar {
+      width: 0; height: 100%; background: var(--lime);
+      transition: width .45s ease;
+    }
+    .slides {
+      position: relative; width: 100%; height: 100svh;
+      overflow: hidden; isolation: isolate;
+    }
+    .slide {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      overflow: hidden; padding: 100px 9vw 110px;
+      opacity: 0; visibility: hidden; transform: translateX(8%) scale(.98);
+      transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1), visibility .7s;
+      background: radial-gradient(ellipse at 80% 35%, rgba(183,255,0,.12), transparent 30%), linear-gradient(130deg, #191b16, var(--ink) 60%, #24271d);
+    }
+    .slide.active { z-index: 2; opacity: 1; visibility: visible; transform: translateX(0) scale(1); }
+    .slide.exit-left { z-index: 1; opacity: 0; transform: translateX(-8%) scale(.98); }
+    .slide.exit-right { z-index: 1; opacity: 0; transform: translateX(8%) scale(.98); }
+    .slide.paper { background: radial-gradient(circle at 85% 20%, rgba(183,255,0,.2), transparent 30%), var(--paper); color: var(--ink); }
+    .slide.lime { background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,.28), transparent 35%), var(--lime); color: var(--ink); }
+    .slide-content { position: relative; z-index: 2; width: min(100%, 1100px); margin: auto; }
+    .kicker {
+      margin-bottom: 20px; color: var(--lime); font-size: .72rem;
+      font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .paper .kicker, .lime .kicker { color: #4e7000; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 {
+      margin-bottom: 22px; font-family: var(--display); font-weight: 400;
+      line-height: .88; letter-spacing: -.025em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(5rem, 17vw, 15rem); }
+    h2 { font-size: clamp(3.8rem, 10vw, 9rem); }
+    h1 span, h2 span { color: var(--lime); }
+    .lime h2 span, .paper h2 span { color: var(--ink); }
+    .copy {
+      max-width: 650px; color: rgba(242,240,232,.78);
+      font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.7;
+    }
+    .paper .copy, .lime .copy { color: rgba(16,17,14,.76); }
+    .orbit {
+      position: absolute; z-index: 1; width: min(68vw, 850px); aspect-ratio: 1;
+      right: -12vw; top: 12%; border: 1px solid rgba(183,255,0,.4);
+      border-radius: 50%; transform: scaleY(.43) rotate(-25deg); animation: orbit 18s linear infinite;
+    }
+    .orbit::before, .orbit::after {
+      position: absolute; inset: 8%; border: 1px solid rgba(183,255,0,.18);
+      border-radius: 50%; content: "";
+    }
+    .orbit::after { inset: 17%; }
+    @keyframes orbit { to { transform: scaleY(.43) rotate(335deg); } }
+    .stamp {
+      position: absolute; right: 10vw; bottom: 17vh; color: rgba(183,255,0,.09);
+      font: clamp(12rem, 30vw, 30rem)/.75 var(--display); transform: rotate(-8deg);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .action {
+      min-height: 48px; padding: 0 19px; border: 1px solid var(--lime);
+      background: var(--lime); color: var(--ink); font-size: .76rem;
+      font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: transform .2s;
+    }
+    .action:hover { transform: translateY(-3px); }
+    .action.outline {
+      border-color: rgba(242,240,232,.4); background: transparent; color: var(--paper);
+    }
+    .paper .action.outline, .lime .action.outline {
+      border-color: rgba(16,17,14,.45); color: var(--ink);
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 34px;
+    }
+    .stat {
+      min-height: 125px; padding: 17px; border: 1px solid rgba(16,17,14,.2);
+      background: rgba(255,255,255,.22);
+    }
+    .stat strong {
+      display: block; margin-bottom: 12px; color: #527500;
+      font: clamp(2.3rem, 5vw, 4.8rem)/.9 var(--display);
+    }
+    .stat span { font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .fine-print {
+      margin-top: 16px; color: rgba(16,17,14,.65);
+      font-size: .74rem; line-height: 1.5;
+    }
+    .event-list { display: grid; gap: 12px; margin-top: 25px; }
+    .event {
+      display: grid; grid-template-columns: 48px 1fr auto; gap: 14px;
+      align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(242,240,232,.2);
+    }
+    .event-num { color: var(--lime); font: 1.8rem/1 var(--display); }
+    .event h3 { margin: 0 0 5px; font: clamp(1.15rem, 2.5vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+    .event p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+    .tag {
+      padding: 7px 9px; border: 1px solid rgba(183,255,0,.45);
+      color: var(--lime); font-size: .6rem; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .tile {
+      min-height: 150px; padding: 21px; border: 1px solid rgba(242,240,232,.2);
+      background: rgba(255,255,255,.035);
+    }
+    .tile strong {
+      display: block; margin-bottom: 10px; color: var(--lime);
+      font: 1.7rem/1 var(--display); text-transform: uppercase;
+    }
+    .tile p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    .paper .tile, .lime .tile { border-color: rgba(16,17,14,.22); background: rgba(255,255,255,.2); }
+    .paper .tile strong, .lime .tile strong { color: #527500; }
+    .paper .tile p, .lime .tile p { color: rgba(16,17,14,.7); }
+    .photo-recap .slide-content { width: min(100%, 1200px); }
+    .photo-recap h2 { margin-bottom: 18px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .photo-card { min-width: 0; margin: 0; }
+    .photo-card img {
+      display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border: 1px solid rgba(242,240,232,.25); background: #252720;
+    }
+    .photo-card figcaption {
+      margin-top: 10px; color: rgba(242,240,232,.78);
+      font-size: .78rem; line-height: 1.5;
+    }
+    .controls {
+      position: fixed; z-index: 8; right: 5vw; bottom: 25px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-button {
+      display: grid; width: 46px; height: 46px; place-items: center;
+      border: 1px solid rgba(242,240,232,.35); border-radius: 50%;
+      background: rgba(16,17,14,.72); color: var(--paper);
+      font-size: 1.2rem; cursor: pointer; transition: .2s;
+    }
+    .nav-button:hover { border-color: var(--lime); color: var(--lime); transform: scale(1.06); }
+    .nav-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+    .hint {
+      position: fixed; z-index: 8; bottom: 39px; left: 5vw;
+      color: var(--muted); font-size: .65rem;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .topbar { padding: 16px 5vw; } .progress-track { top: 52px; }
+      .slide { padding: 88px 7vw 100px; }
+      h1 { font-size: clamp(4.6rem, 20vw, 8rem); }
+      h2 { font-size: clamp(3.4rem, 14vw, 6rem); }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .stat { min-height: 105px; padding: 13px; }
+      .event { grid-template-columns: 32px 1fr; }
+      .event .tag { grid-column: 2; justify-self: start; }
+      .split { grid-template-columns: 1fr; gap: 9px; } .tile { min-height: 0; }
+      .photo-grid { gap: 8px; } .photo-card img { aspect-ratio: 3 / 4; }
+      .photo-card figcaption { margin-top: 7px; font-size: .62rem; line-height: 1.4; }
+      .hint { bottom: 30px; font-size: .57rem; }
+      .controls { bottom: 16px; gap: 7px; } .nav-button { width: 42px; height: 42px; }
+    }
+    @media (max-height: 700px) and (min-width: 701px) {
+      .slide { padding-top: 82px; padding-bottom: 75px; }
+      h2 { font-size: clamp(3rem, 8vw, 6rem); } .stat { min-height: 95px; }
+      .stat-grid { margin-top: 20px; }
+      .photo-recap h2 { font-size: clamp(3rem, 7vw, 6rem); }
+      .photo-card img { aspect-ratio: 16 / 9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important; transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">T</span><span>TEDDY ENT</span></div>
+    <span class="top-count" id="counter">01 / 10</span>
+  </header>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+  <main class="slides" id="slides">
+    <section class="slide active">
+      <div class="orbit"></div><div class="stamp">T</div>
+      <div class="slide-content">
+        <p class="kicker">Teddy Ent presents · 2026 recap</p>
+        <h1>2026<br>WAS A<br><span>MOVIE.</span></h1>
+        <p class="copy">And somehow, we were behind most of the scenes.</p>
+        <div class="actions">
+          <button class="action" data-next>Start the recap ↓</button>
+          <button class="action outline" id="shareButton">Share ↗</button>
+        </div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="orbit"></div>
+      <div class="slide-content">
+        <p class="kicker">Scene 01 · The year</p>
+        <h2>WE CAME TO<br>MAKE MOMENTS.</h2>
+        <p class="copy">Events, ideas, visuals, people. Teddy Ent kept growing beyond the night itself—bringing brands into the spotlight and making space for people to connect.</p>
+        <button class="action" data-next>Keep going →</button>
+      </div>
+    </section>
+    <section class="slide paper">
+      <div class="slide-content">
+        <p class="kicker">Scene 02 · The year in numbers</p>
+        <h2>21+ EVENTS.<br><span>1,500+ PEOPLE.</span></h2>
+        <div class="stat-grid">
+          <div class="stat"><strong>21+</strong><span>Events executed</span></div>
+          <div class="stat"><strong>1,500+</strong><span>Estimated attendees</span></div>
+          <div class="stat"><strong>400–500</strong><span>Tickets sold</span></div>
+          <div class="stat"><strong>~5</strong><span>Creative projects</span></div>
+          <div class="stat"><strong>10+</strong><span>DJs, performers &amp; creatives</span></div>
+          <div class="stat"><strong>10+</strong><span>Brand collabs &amp; partnerships</span></div>
+        </div>
+        <p class="fine-print">Attendance and ticket totals are approximate. Ticket figure covers two ticketed events.</p>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="slide-content">
+        <p class="kicker">Scene 03 · The moments</p>
+        <h2>THE NIGHTS<br>THAT STAYED.</h2>
+        <div class="event-list">
+          <article class="event"><span class="event-num">01</span><div><h3>Silent Disco 001</h3><p>About 250 attendees. Teddy Ent’s biggest ticket-selling moment.</p></div><span class="tag">Ticketed</span></article>
+          <article class="event"><span class="event-num">02</span><div><h3>Trivia Night</h3><p>Team trivia, prizes, social moments, and a party after. 100+ attendees per edition.</p></div><span class="tag">Social</span></article>
+          <article class="event"><span class="event-num">03</span><div><h3>SBDF Pop-up Party</h3><p>Anniversary and new collection event. Teddy Ent handled event production.</p></div><span class="tag">Production</span></article>
+          <article class="event"><span class="event-num">04</span><div><h3>Silent Disco 002</h3><p>The Y2K Experience. About 150 attendees.</p></div><span class="tag">Y2K</span></article>
+        </div>
+      </div>
+    </section>
+    <section class="slide photo-recap">
+      <div class="orbit"></div>
+      <div class="slide-content">
+        <p class="kicker">Scene 03 · Silent Disco, through your lens</p>
+        <h2>HEADPHONES ON.<br><span>WORLD OFF.</span></h2>
+        <div class="photo-grid">
+          <figure class="photo-card">
+            <img src="silent-disco-1.svg" alt="Guest enjoying the Silent Disco with headphones on and phone in hand" loading="lazy">
+            <figcaption>Headphones on. Outside world off. Silent Disco was a whole mood.</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="silent-disco-2.svg" alt="Two guests sharing a moment at the Silent Disco" loading="lazy">
+            <figcaption>Came for the music, stayed for the people.</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="silent-disco-3.svg" alt="Guest dancing at the Silent Disco" loading="lazy">
+            <figcaption>The dance floor looked different on everyone. That was the magic.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="slide lime">
+      <div class="slide-content">
+        <p class="kicker">Scene 04 · The plot twist</p>
+        <h2>LAUNCHING A<br>TICKETED EVENT.</h2>
+        <p class="copy">That was the challenge. Then Silent Disco 001 sold out.</p>
+        <div class="split">
+          <article class="tile"><strong>Biggest ticket moment</strong><p>Silent Disco 001 was the most successful event by ticket sales.</p></article>
+          <article class="tile"><strong>Biggest crowd?</strong><p>One event may have reached around 300 people. That estimate isn’t tied to a specific event yet.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="orbit"></div>
+      <div class="slide-content">
+        <p class="kicker">Scene 05 · Beyond the event</p>
+        <h2>WE DIDN’T<br>JUST THROW<br>PARTIES.</h2>
+        <p class="copy">We brought brands into the spotlight, worked on creative projects, and hosted social experiences—from Trivia Night to Games Night.</p>
+        <div class="split">
+          <article class="tile"><strong>~5 projects</strong><p>Creative and client projects completed.</p></article>
+          <article class="tile"><strong>10+ partnerships</strong><p>Brands and collaborators connected to the year.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="slide paper">
+      <div class="slide-content">
+        <p class="kicker">Scene 06 · The people</p>
+        <h2>THIS WAS<br>NEVER A SOLO.</h2>
+        <p class="copy">To the DJs, performers, creatives, partners, brands, collaborators, and everyone who showed up: you made the nights.</p>
+        <div class="stat-grid">
+          <div class="stat"><strong>10+</strong><span>DJs, performers &amp; creatives</span></div>
+          <div class="stat"><strong>10+</strong><span>Brand collaborations &amp; partnerships</span></div>
+        </div>
+        <p class="fine-print">Add individual names and handles after confirming credits and spellings.</p>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="slide-content">
+        <p class="kicker">Scene 07 · The memory</p>
+        <h2>THE MOST<br>MEMORABLE<br>MOMENT?</h2>
+        <p class="copy">All of it. Every crowd, every link-up, every idea that made it out of the group chat.</p>
+        <div class="actions"><button class="action" data-next>Next scene →</button></div>
+      </div>
+    </section>
+    <section class="slide lime">
+      <div class="slide-content">
+        <p class="kicker">Final scene · The next chapter</p>
+        <h2>2027,<br>WE HAVE<br><span>PLANS.</span></h2>
+        <p class="copy">Same people. Bigger world. More moments to make. Teddy Ent—see you outside.</p>
+        <div class="actions">
+          <button class="action outline" data-restart>Run it back ↺</button>
+          <button class="action" id="shareAgain">Share the recap ↗</button>
+        </div>
+        <p class="fine-print">Highstar Lounge’s December 16–17 anniversary is upcoming, not part of the completed-event recap.</p>
+      </div>
+    </section>
+  </main>
+  <div class="hint">Use ← → keys · swipe · or tap next</div>
+  <nav class="controls" aria-label="Story navigation">
+    <button class="nav-button" id="prev" aria-label="Previous page">←</button>
+    <button class="nav-button" id="next" aria-label="Next page">→</button>
+  </nav>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const prev = document.getElementById("prev");
+    const next = document.getElementById("next");
+    let current = 0;
+    let busy = false;
+
+    function showSlide(index, direction = 1) {
+      if (busy || index < 0 || index >= slides.length || index === current) return;
+      busy = true;
+      const oldSlide = slides[current];
+      const newSlide = slides[index];
+      oldSlide.classList.remove("active");
+      oldSlide.classList.add(direction > 0 ? "exit-left" : "exit-right");
+      newSlide.style.transform = direction > 0 ? "translateX(8%) scale(.98)" : "translateX(-8%) scale(.98)";
+      newSlide.style.visibility = "visible";
+      newSlide.style.opacity = "0";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          newSlide.classList.add("active");
+          newSlide.style.transform = "";
+          newSlide.style.opacity = "";
+        });
+      });
+      current = index;
+      updateControls();
+      window.setTimeout(() => {
+        oldSlide.classList.remove("exit-left", "exit-right");
+        newSlide.style.visibility = "";
+        busy = false;
+      }, 720);
+    }
+
+    function updateControls() {
+      counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      progress.style.width = ((current + 1) / slides.length * 100) + "%";
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+    }
+
+    prev.addEventListener("click", () => showSlide(current - 1, -1));
+    next.addEventListener("click", () => showSlide(current + 1, 1));
+    document.querySelectorAll("[data-next]").forEach(button => button.addEventListener("click", () => showSlide(current + 1, 1)));
+    document.querySelectorAll("[data-restart]").forEach(button => button.addEventListener("click", () => showSlide(0, -1)));
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === " ") {
+        event.preventDefault();
+        showSlide(current + 1, 1);
+      }
+      if (event.key === "ArrowLeft") showSlide(current - 1, -1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener("touchstart", event => {
+      touchStartX = event.changedTouches[0].clientX;
+      touchStartY = event.changedTouches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", event => {
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+        showSlide(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    async function shareRecap() {
+      const data = { title: "2026 Was a Movie — Teddy Ent", text: "Run it back: Teddy Ent's 2026 recap.", url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          alert("Link copied. Send it to your people.");
+        } else alert("Copy the page link from your browser to share.");
+      } catch (error) {
+        if (error.name !== "AbortError") alert("Copy the page link from your browser to share.");
+      }
+    }
+    document.getElementById("shareButton").addEventListener("click", shareRecap);
+    document.getElementById("shareAgain").addEventListener("click", shareRecap);
+    updateControls();
+  </script>
+</body>
+</html>
